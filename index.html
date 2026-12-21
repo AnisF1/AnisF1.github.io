@@ -34,7 +34,14 @@ a{color:inherit}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.tape .t,.mq .t{animation:tape 60s linear infinite!important}.mq.r .t{animation-direction:reverse!important}}
 .ig{display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;border-radius:5px;background:linear-gradient(45deg,#f9a825,#e1306c 50%,#833ab4);flex:none}.ig svg{width:12px;height:12px}
 .li{display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;border-radius:4px;background:#0a66c2;color:#fff;font:800 11px/1 Inter,sans-serif;flex:none}
+html.js .rv{opacity:0;transform:translateY(34px);transition:opacity .9s cubic-bezier(.2,.7,.2,1) var(--d,0s),transform 1s cubic-bezier(.2,.7,.2,1) var(--d,0s)!important}
+html.js .rv.in{opacity:1;transform:none}
+html.js .hero .wrap>div:first-child>*:not([data-rv]),html.js .hero .term:not([data-rv]),html.js .tape:not([data-rv]){opacity:0}
+html.js .hero h1.rv{transform:translateY(60px) scale(.97);transform-origin:left bottom}
+html.js .hero h1.rv.in{transform:none}
+@media (prefers-reduced-motion:reduce){html.js .rv,html.js .hero h1.rv{transform:translateY(14px)}}
 </style>
+<script>document.documentElement.classList.add('js');setTimeout(function(){if(!window.__rv)document.documentElement.classList.remove('js')},3000)</script>
 </head>
 <body>
 
@@ -566,8 +573,8 @@ const render=()=>{
     return `<div class="yh"><h3>${y}</h3><span>${r.length} award${r.length>1?'s':''}</span></div>`+r.map(a=>`<div class="row"><span class="d">${esc(a.w)}</span><span class="res ${a.m}"><i></i><b>${esc(a.r)}</b></span><span><strong>${esc(a.n)}</strong><span class="o">${esc(a.o)}</span>${a.x?`<span class="x">${esc(a.x)}</span>`:''}</span><span class="lv ${a.l}">${esc(a.v)}</span>${a.c.length?`<span class="cs">${cl(a.c)}</span>`:''}</div>`).join('')}).join('');
 };
 render();
-document.querySelectorAll('.tabs button').forEach(b=>b.addEventListener('click',()=>{f=b.dataset.f;document.querySelectorAll('.tabs button').forEach(x=>x.setAttribute('aria-pressed',x===b));render()}));
-$('q').addEventListener('input',e=>{q=e.target.value;render()});
+document.querySelectorAll('.tabs button').forEach(b=>b.addEventListener('click',()=>{f=b.dataset.f;document.querySelectorAll('.tabs button').forEach(x=>x.setAttribute('aria-pressed',x===b));render();reveal(list)}));
+$('q').addEventListener('input',e=>{q=e.target.value;render();reveal(list)});
 
 /* card glow follows cursor */
 document.addEventListener('pointermove',e=>{const c=e.target.closest&&e.target.closest('.card');if(!c)return;const r=c.getBoundingClientRect();c.style.setProperty('--x',(e.clientX-r.left)+'px');c.style.setProperty('--y',(e.clientY-r.top)+'px')});
@@ -578,6 +585,25 @@ if(!RM&&'IntersectionObserver' in window){
     const st=t=>{const k=Math.min(1,(t-t0)/1200),v=n*(1-(1-k)**3);el.textContent=p+v.toFixed(d)+s;if(k<1)requestAnimationFrame(st)};requestAnimationFrame(st)}),{threshold:.6});
   document.querySelectorAll('[data-n]').forEach(el=>io.observe(el));
 }
+
+/* reveal on load and scroll */
+window.__rv=1;
+const SEL='.hero .chip,.hero h1,.hero .lede,.hero .cta,.term,.tape,section h2,section .lede,.st,.card,.sim,.tk,.hasu,.ed,.juz,.jcap,.yh,.row,.ints div,.mq,.ctl,.sub,.em,.soc,.edu';
+const HD={'tape':0,'chip':.15,'H1':.28,'lede':.48,'cta':.62,'term':.4};
+const show=el=>{el.classList.add('in');const d=parseFloat(el.style.getPropertyValue('--d'))||0;setTimeout(()=>{el.classList.remove('rv','in');el.style.removeProperty('--d')},d*1000+1100)};
+const io2='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){io2.unobserve(e.target);show(e.target)}}),{rootMargin:'0px 0px -6% 0px',threshold:.06}):null;
+const reveal=root=>{
+  const els=[...root.querySelectorAll(SEL)].filter(el=>!el.dataset.rv&&!(el.parentElement&&el.parentElement.closest('[data-rv]')));
+  els.forEach(el=>{
+    el.dataset.rv=1;
+    let d;
+    if(el.closest('.hero')){d=HD[el.tagName==='H1'?'H1':[...el.classList].find(c=>c in HD)]??.2}
+    else{const sib=[...el.parentElement.children].filter(x=>x.dataset.rv);d=Math.min(sib.indexOf(el),6)*.08}
+    el.style.setProperty('--d',d+'s');el.classList.add('rv');
+    io2?io2.observe(el):show(el);
+  });
+};
+reveal(document);
 
 /* copy email */
 const cp=$('copy');
