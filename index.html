@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="google-site-verification" content="DzkaFXWGeJrq55lqP8_XSXNv2C4MuQ6DtKW3I5T9YbM" />
 <title>Muhammad Anis Arsyad | Economics Student, SMA Negeri 71 Jakarta</title>
-<meta name="description" content="Muhammad Anis Arsyad, siswa SMA Negeri 71 Jakarta. Economics student from East Jakarta with 24 competition awards (CEFC Gold, HSACC Finalist, IJCO Gold, KSR Gold), BNPL research, and co-founder of HASU.">
+<meta name="description" content="Muhammad Anis Arsyad, siswa SMA Negeri 71 Jakarta. Economics student from East Jakarta with 24 competition awards (CEFC Gold, HSACC Finalist, IJCO Gold, KSR Gold), BNPL research (TELISIK), and co-founder of HASU.">
 <link rel="canonical" href="https://anisf1.github.io/">
 <meta name="robots" content="index, follow">
 <meta property="og:type" content="profile">
@@ -203,46 +203,81 @@ a{color:inherit}
 </div></section>
 
 <style>
-.papers{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:16px;margin-top:44px}
-.feat{border-radius:24px;padding:clamp(24px,3.2vw,40px);background:linear-gradient(160deg,#0b4a3d,#05261f 70%);border:1px solid rgba(159,240,192,.2);position:relative;overflow:hidden}
-.feat::after{content:"";position:absolute;right:-120px;top:-120px;width:320px;height:320px;border-radius:50%;background:radial-gradient(circle,rgba(255,111,89,.3),transparent 70%)}
+.tk{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(24px,3.4vw,48px);align-items:center;margin-top:44px;border-radius:26px;padding:clamp(24px,3.4vw,44px);background:linear-gradient(160deg,#0b4a3d,#05261f 70%);border:1px solid rgba(159,240,192,.2);position:relative;overflow:hidden}
+.tk::after{content:"";position:absolute;right:-140px;top:-140px;width:380px;height:380px;border-radius:50%;background:radial-gradient(circle,rgba(255,111,89,.28),transparent 70%);pointer-events:none}
 .k2{font-size:14px;font-weight:600;color:var(--mint)}
-.feat h3{font-size:clamp(26px,3vw,40px);font-weight:850;margin:14px 0 8px;position:relative}
-.feat h3 small{display:block;font:500 clamp(17px,1.6vw,20px)/1.4 Inter,sans-serif;color:#cfe2da;letter-spacing:0;margin-top:10px}
+.tk h3{font-size:clamp(34px,4.4vw,56px);font-weight:900;margin:12px 0 6px;position:relative}
+.tk h3 small{display:block;font:500 clamp(16px,1.5vw,19px)/1.4 Inter,sans-serif;color:#cfe2da;letter-spacing:0;margin-top:10px}
+.tk p{color:#cfe2da;margin:16px 0 0;position:relative}
 .role{display:inline-block;margin-top:14px;font-size:13px;font-weight:600;padding:5px 12px;border-radius:999px;background:rgba(230,245,200,.1);color:var(--lime)}
-.dist{display:block;width:100%;height:auto;margin:26px 0 16px}
-.dist .ln{stroke-dasharray:1000;stroke-dashoffset:1000;animation:dr 2.4s .3s ease forwards}
-.dist .tl{opacity:0;animation:fi .8s 2s ease forwards}
-@keyframes dr{to{stroke-dashoffset:0}}@keyframes fi{to{opacity:1}}
-@media (prefers-reduced-motion:reduce){.dist .ln{stroke-dashoffset:0}.dist .tl{opacity:1}}
-.feat p{color:#cfe2da;margin:0;position:relative}
-.side{display:grid;gap:16px}
-.side .card h3{font-size:clamp(22px,2.2vw,28px)}
-@media(max-width:900px){.papers{grid-template-columns:minmax(0,1fr)}}
+.fd{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;margin-top:24px;border-radius:16px;overflow:hidden;background:rgba(230,245,200,.12);position:relative}
+.fd div{background:#06291f;padding:16px 18px}
+.fd b{display:block;font:850 clamp(22px,2.4vw,30px)/1.05 Archivo,sans-serif;font-stretch:108%;color:var(--lime);font-variant-numeric:tabular-nums}
+.fd b.hot{color:#ff9886}
+.fd span{display:block;margin-top:6px;font-size:14px;line-height:1.4;color:#b9cec6}
+.note{font-size:13px;color:#8fb0a5;margin-top:10px;position:relative}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px;position:relative}
+.acts .btn{min-height:46px;padding:0 18px;font-size:14px}
+.shot{position:relative;display:block;border-radius:16px;overflow:hidden;border:1px solid rgba(230,245,200,.18);background:#fff;box-shadow:0 40px 90px -30px rgba(0,0,0,.8);transform:perspective(1400px) rotateY(-6deg) rotateX(2deg);transition:transform .5s;text-decoration:none}
+.shot:hover{transform:none}
+.shot .bar{display:flex;align-items:center;gap:6px;padding:9px 12px;background:#e9ecef}
+.shot .bar i{width:10px;height:10px;border-radius:50%;background:#cfd4d9}
+.shot .bar span{margin-left:8px;font-size:12px;color:#5b6670;background:#fff;border-radius:6px;padding:3px 10px;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.shot img{display:block;width:100%;height:auto}
+.pp{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:16px;margin-top:16px}
+.pp .card h3{font-size:clamp(22px,2.4vw,30px)}
+.pp .card ul{margin:14px 0 0;padding-left:18px;color:#c9dbd4;font-size:15px}
+.pp .card li{margin:4px 0}
+@media(max-width:900px){.tk,.pp{grid-template-columns:minmax(0,1fr)}.shot{transform:none}}
 </style>
 <section class="band" id="research"><div class="wrap">
   <h2>Research and writing</h2>
-  <p class="lede">Two papers and a competition essay from 2026, on consumer credit, cooling for farmers and the coal transition.</p>
-  <div class="papers">
-    <article class="feat">
+  <p class="lede">Two papers and a competition essay from 2026, on consumer credit, cooling for farmers and the coal transition. TELISIK also became a free tool anyone can use.</p>
+  <article class="tk">
+    <div>
       <div class="k2">Silver medal, World Youth Invention and Innovation Award 2026</div>
       <h3>TELISIK<small>Unmasking the zero-interest illusion and quantifying delinquency tail risk in Indonesian Buy Now, Pay Later financing</small></h3>
-      <span class="role">Sole author and presenter</span>
-      <svg class="dist" viewBox="0 0 600 170" role="img" aria-label="Illustration of a borrower distribution with a long right tail, the tail shaded as delinquency risk">
-        <defs><linearGradient id="ar" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#9ff0c0" stop-opacity=".25"/><stop offset="1" stop-color="#9ff0c0" stop-opacity="0"/></linearGradient></defs>
-        <path d="M0 150 C 70 148 110 26 170 24 C 230 22 260 98 330 122 C 400 142 470 146 600 149 L600 150 Z" fill="url(#ar)" class="tl"/>
-        <path class="tl" d="M400 138 C 470 145 520 147 600 149 L600 150 L400 150 Z" fill="#ff6f59"/>
-        <path class="ln" d="M0 150 C 70 148 110 26 170 24 C 230 22 260 98 330 122 C 400 142 470 146 600 149" fill="none" stroke="#e6f5c8" stroke-width="3"/>
-        <line x1="0" y1="150" x2="600" y2="150" stroke="#e6f5c8" stroke-opacity=".3"/>
-        <text x="170" y="14" fill="#cfe2da" font-size="14" text-anchor="middle" font-family="Inter">most borrowers</text>
-        <text class="tl" x="500" y="126" fill="#ff9886" font-size="14" text-anchor="middle" font-family="Inter" font-weight="600">the tail TELISIK measures</text>
-      </svg>
-      <p>"Zero interest" BNPL offers can hide real costs. TELISIK looks at where delinquency risk piles up in Indonesian BNPL lending, focusing on the rare but costly tail instead of the average borrower.</p>
-    </article>
-    <div class="side">
-      <article class="card"><div class="k">Silver medal, 8th ISIF 2026, Environmental</div><h3>BioZeer</h3><p>Biochar-encapsulated waste cooking oil phase change material with passive evaporative-radiative cooling, for off-grid postharvest resilience.</p><span class="role">Co-author, team project</span></article>
-      <article class="card"><div class="k">3rd place overall, 10th NEMO 2026, IPB University</div><h3>Menutup tiga lubang warisan batu bara</h3><p>A transition reserve scheme for fiscal, energy and labour resilience in East Kalimantan's coal economy.</p><span class="role">Sole author and presenter</span></article>
+      <span class="role">Sole author, researcher and developer</span>
+      <p>A browser tool and the paper behind it. Enter a "0% interest" instalment plan and TELISIK shows its effective annual rate and your risk of paying late, from 10,000 simulations of your cash flow. It works offline, with no tracking.</p>
+      <div class="fd">
+        <div><b>9.80–161.30%</b><span>effective annual rate across four schemes that all say "0%"</span></div>
+        <div><b class="hot">5.7×</b><span>as likely to pay late: gig worker against salaried, same contract</span></div>
+        <div><b>2.00 → 1.41×</b><span>worst-case cost of the price, once late fees are capped at 30%</span></div>
+        <div><b>AUC 0.571</b><span>instalment-to-income ratio is a weak risk screen</span></div>
+      </div>
+      <div class="note">Simulation results on example fee schemes, not measurements of any named provider.</div>
+      <div class="acts">
+        <a class="btn p" href="https://anisf1.github.io/telisik/" target="_blank" rel="noopener">Open the tool</a>
+        <a class="btn s" href="https://anisf1.github.io/telisik/paper.html" target="_blank" rel="noopener">Read the paper</a>
+        <a class="btn s" href="https://github.com/AnisF1/telisik" target="_blank" rel="noopener">Code on GitHub</a>
+        <a class="ct" href="certs/wyiia-2026.pdf" target="_blank" rel="noopener">Certificate</a>
+      </div>
     </div>
+    <a class="shot" href="https://anisf1.github.io/telisik/" target="_blank" rel="noopener" aria-label="Open the TELISIK tool">
+      <div class="bar"><i></i><i></i><i></i><span>anisf1.github.io/telisik</span></div>
+      <img src="telisik-tool.png" width="1360" height="780" alt="TELISIK home page: a Rp1,500,000 purchase sold as 0% interest costs 43.26% a year" loading="lazy">
+    </a>
+  </article>
+  <div class="pp">
+    <article class="card">
+      <div class="k">3rd place, Resource and Environmental Economics track, 10th NEMO 2026, IPB University</div>
+      <h3>Menutup tiga lubang warisan batu bara</h3>
+      <p>Closing the three gaps of the coal legacy: a transition reserve scheme for fiscal, energy and labour resilience in East Kalimantan. The Skema Lumbung Transisi has three parts:</p>
+      <ul>
+        <li>A counter-cyclical fund that saves windfall coal revenue-sharing when prices are high.</li>
+        <li>Portable green skills passports, paid from the fund's returns, for former mine workers.</li>
+        <li>Floating solar on abandoned mine pits, owned by regional enterprises and local cooperatives.</li>
+      </ul>
+      <span class="role">Sole author and presenter, essay in Indonesian</span>
+      <div class="cs" style="margin-top:16px"><a class="ct" href="essays/nemo-2026-essay.pdf" target="_blank" rel="noopener">Read the essay</a><a class="ct" href="certs/nemo-2026.pdf" target="_blank" rel="noopener">Certificate</a></div>
+    </article>
+    <article class="card">
+      <div class="k">Silver medal, ISIF 2026, Environmental</div>
+      <h3>BioZeer</h3>
+      <p>Biochar-encapsulated waste cooking oil phase change material with passive evaporative-radiative cooling, for off-grid postharvest resilience.</p>
+      <span class="role">Co-author, team project</span>
+      <div class="cs" style="margin-top:16px"><a class="ct" href="certs/isif-2026.pdf" target="_blank" rel="noopener">Certificate</a></div>
+    </article>
   </div>
 </div></section>
 
